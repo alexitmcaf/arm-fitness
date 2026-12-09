@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" width="800" height="560" role="img" aria-labelledby="title desc">
+<title>Концентрований підйом сидячи</title><desc>Сидячи, лікоть впирається у внутрішню частину стегна.</desc>
+<defs>
+  <linearGradient id="bgGrad" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#18202a"/><stop offset="1" stop-color="#0f151d"/></linearGradient>
+  <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#000" flood-opacity="0.28"/></filter>
+  <style>
+    .label{font:700 24px -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;fill:#f5f8fb}
+    .small{font:500 16px -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;fill:#9fb0c2}
+    .tiny{font:600 14px -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;fill:#9fb0c2}
+    .body{stroke:#d8e1ea;stroke-width:10;stroke-linecap:round;stroke-linejoin:round;fill:none}
+    .head{stroke:#d8e1ea;stroke-width:8;fill:none}
+    .muscleB{stroke:#ff826e;stroke-width:14;stroke-linecap:round;opacity:0.95}
+    .muscleT{stroke:#71c0ff;stroke-width:14;stroke-linecap:round;opacity:0.95}
+    .db{stroke:#8897a8;stroke-width:8;stroke-linecap:round;fill:none}
+    .bench{stroke:#526274;stroke-width:10;stroke-linecap:round;fill:none}
+    .guide{stroke:#435264;stroke-width:3;stroke-dasharray:8 7;fill:none;opacity:0.75}
+  </style>
+</defs>
+<rect width="100%" height="100%" fill="url(#bgGrad)"/>
+<rect x="18" y="18" width="764" height="524" rx="26" fill="#1b222d" filter="url(#shadow)"/>
+<text x="180" y="130" class="small">Старт</text><text x="580" y="130" class="small">Фініш</text><line class="bench" x1="168.25" y1="349.0" x2="254.5" y2="349.0"/><line class="bench" x1="208.5" y1="349.0" x2="208.5" y2="400.75"/><circle class="head" cx="220" cy="142.0" r="26"/><line class="body" x1="220" y1="170.75" x2="220" y2="291.5"/><line class="body" x1="220" y1="291.5" x2="179.75" y2="331.75"/><line class="body" x1="179.75" y1="331.75" x2="208.5" y2="377.75"/><line class="body" x1="220" y1="291.5" x2="260.25" y2="331.75"/><line class="body" x1="260.25" y1="331.75" x2="294.75" y2="381.2"/><line class="body" x1="180.9" y1="190.3" x2="191.25" y2="228.25"/><line class="body" x1="191.25" y1="228.25" x2="197.0" y2="300.7"/><line class="body" x1="259.1" y1="190.3" x2="259.1" y2="257.0"/><line class="body" x1="259.1" y1="257.0" x2="259.1" y2="331.75"/><line class="muscleB" x1="180.9" y1="190.3" x2="191.25" y2="228.25"/><line class="muscleB" x1="259.1" y1="190.3" x2="259.1" y2="257.0"/><g class="db"><line x1="197.0" y1="287.82" x2="197.0" y2="313.58"/><line x1="188.95" y1="286.21" x2="205.05" y2="286.21"/><line x1="188.95" y1="315.19" x2="205.05" y2="315.19"/><line x1="186.535" y1="278.965" x2="207.465" y2="278.965"/><line x1="186.535" y1="322.435" x2="207.465" y2="322.435"/></g><g class="db"><line x1="259.1" y1="318.87" x2="259.1" y2="344.63"/><line x1="251.05" y1="317.26" x2="267.15000000000003" y2="317.26"/><line x1="251.05" y1="346.24" x2="267.15000000000003" y2="346.24"/><line x1="248.63500000000002" y1="310.015" x2="269.565" y2="310.015"/><line x1="248.63500000000002" y1="353.485" x2="269.565" y2="353.485"/></g><line class="bench" x1="518.25" y1="349.0" x2="604.5" y2="349.0"/><line class="bench" x1="558.5" y1="349.0" x2="558.5" y2="400.75"/><circle class="head" cx="570" cy="142.0" r="26"/><line class="body" x1="570" y1="170.75" x2="570" y2="291.5"/><line class="body" x1="570" y1="291.5" x2="529.75" y2="331.75"/><line class="body" x1="529.75" y1="331.75" x2="558.5" y2="377.75"/><line class="body" x1="570" y1="291.5" x2="610.25" y2="331.75"/><line class="body" x1="610.25" y1="331.75" x2="644.75" y2="381.2"/><line class="body" x1="530.9" y1="190.3" x2="541.25" y2="239.75"/><line class="body" x1="541.25" y1="239.75" x2="564.25" y2="274.25"/><line class="body" x1="609.1" y1="190.3" x2="609.1" y2="257.0"/><line class="body" x1="609.1" y1="257.0" x2="609.1" y2="331.75"/><line class="muscleB" x1="530.9" y1="190.3" x2="541.25" y2="239.75"/><line class="muscleB" x1="609.1" y1="190.3" x2="609.1" y2="257.0"/><line class="guide" x1="564.25" y1="274.25" x2="535.5" y2="337.5"/><line class="guide" x1="609.1" y1="331.75" x2="604.5" y2="337.5"/><g class="db"><line x1="551.37" y1="274.25" x2="577.13" y2="274.25"/><line x1="549.76" y1="266.2" x2="549.76" y2="282.3"/><line x1="578.74" y1="266.2" x2="578.74" y2="282.3"/><line x1="542.515" y1="263.785" x2="542.515" y2="284.715"/><line x1="585.985" y1="263.785" x2="585.985" y2="284.715"/></g><g class="db"><line x1="596.22" y1="331.75" x2="621.98" y2="331.75"/><line x1="594.61" y1="323.7" x2="594.61" y2="339.8"/><line x1="623.59" y1="323.7" x2="623.59" y2="339.8"/><line x1="587.365" y1="321.285" x2="587.365" y2="342.215"/><line x1="630.835" y1="321.285" x2="630.835" y2="342.215"/></g>
+<text x="36" y="58" class="label">Концентрований підйом сидячи</text>
+<text x="36" y="86" class="small">Анатомічна ілюстрація · старт і фініш</text>
+<rect x="36" y="462" width="220" height="48" rx="14" fill="#121822" stroke="#ff826e"/>
+<text x="52" y="492" class="tiny">Акцент: біцепс</text>
+<text x="290" y="486" class="tiny">Лікоть впирається у стегно.</text>
+<text x="290" y="510" class="tiny">Не рви гантель корпусом.</text>
+</svg>

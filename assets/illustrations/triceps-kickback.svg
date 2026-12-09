@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" width="800" height="560" role="img" aria-labelledby="title desc">
+<title>Розгинання в нахилі</title><desc>Опора на лавку, плече паралельно тулубу, розгинання назад.</desc>
+<defs>
+  <linearGradient id="bgGrad" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#18202a"/><stop offset="1" stop-color="#0f151d"/></linearGradient>
+  <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#000" flood-opacity="0.28"/></filter>
+  <style>
+    .label{font:700 24px -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;fill:#f5f8fb}
+    .small{font:500 16px -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;fill:#9fb0c2}
+    .tiny{font:600 14px -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;fill:#9fb0c2}
+    .body{stroke:#d8e1ea;stroke-width:10;stroke-linecap:round;stroke-linejoin:round;fill:none}
+    .head{stroke:#d8e1ea;stroke-width:8;fill:none}
+    .muscleB{stroke:#ff826e;stroke-width:14;stroke-linecap:round;opacity:0.95}
+    .muscleT{stroke:#71c0ff;stroke-width:14;stroke-linecap:round;opacity:0.95}
+    .db{stroke:#8897a8;stroke-width:8;stroke-linecap:round;fill:none}
+    .bench{stroke:#526274;stroke-width:10;stroke-linecap:round;fill:none}
+    .guide{stroke:#435264;stroke-width:3;stroke-dasharray:8 7;fill:none;opacity:0.75}
+  </style>
+</defs>
+<rect width="100%" height="100%" fill="url(#bgGrad)"/>
+<rect x="18" y="18" width="764" height="524" rx="26" fill="#1b222d" filter="url(#shadow)"/>
+<text x="180" y="130" class="small">Старт</text><text x="580" y="130" class="small">Фініш</text><circle class="head" cx="220" cy="178.0" r="26"/><line class="body" x1="220" y1="205.5" x2="220" y2="321.0"/><line class="body" x1="220" y1="321.0" x2="189.2" y2="409.0"/><line class="body" x1="220" y1="321.0" x2="250.8" y2="409.0"/><line class="body" x1="182.6" y1="224.2" x2="178.2" y2="233.0"/><line class="body" x1="178.2" y1="233.0" x2="211.2" y2="230.8"/><line class="body" x1="257.4" y1="224.2" x2="239.8" y2="233.0"/><line class="body" x1="239.8" y1="233.0" x2="272.8" y2="230.8"/><line class="muscleT" x1="182.6" y1="224.2" x2="178.2" y2="233.0"/><line class="muscleT" x1="257.4" y1="224.2" x2="239.8" y2="233.0"/><g class="db"><line x1="198.88" y1="230.8" x2="223.51999999999998" y2="230.8"/><line x1="197.33999999999997" y1="223.10000000000002" x2="197.33999999999997" y2="238.5"/><line x1="225.06" y1="223.10000000000002" x2="225.06" y2="238.5"/><line x1="190.41" y1="220.79000000000002" x2="190.41" y2="240.81"/><line x1="231.98999999999998" y1="220.79000000000002" x2="231.98999999999998" y2="240.81"/></g><g class="db"><line x1="260.48" y1="230.8" x2="285.12" y2="230.8"/><line x1="258.94" y1="223.10000000000002" x2="258.94" y2="238.5"/><line x1="286.66" y1="223.10000000000002" x2="286.66" y2="238.5"/><line x1="252.01000000000002" y1="220.79000000000002" x2="252.01000000000002" y2="240.81"/><line x1="293.59000000000003" y1="220.79000000000002" x2="293.59000000000003" y2="240.81"/></g><circle class="head" cx="570" cy="178.0" r="26"/><line class="body" x1="570" y1="205.5" x2="570" y2="321.0"/><line class="body" x1="570" y1="321.0" x2="539.2" y2="409.0"/><line class="body" x1="570" y1="321.0" x2="600.8" y2="409.0"/><line class="body" x1="532.6" y1="224.2" x2="528.2" y2="233.0"/><line class="body" x1="528.2" y1="233.0" x2="487.5" y2="260.5"/><line class="body" x1="607.4" y1="224.2" x2="589.8" y2="233.0"/><line class="body" x1="589.8" y1="233.0" x2="655.8" y2="260.5"/><line class="muscleT" x1="532.6" y1="224.2" x2="528.2" y2="233.0"/><line class="muscleT" x1="607.4" y1="224.2" x2="589.8" y2="233.0"/><g class="db"><line x1="475.18" y1="260.5" x2="499.82" y2="260.5"/><line x1="473.64" y1="252.8" x2="473.64" y2="268.2"/><line x1="501.36" y1="252.8" x2="501.36" y2="268.2"/><line x1="466.71" y1="250.49" x2="466.71" y2="270.51"/><line x1="508.29" y1="250.49" x2="508.29" y2="270.51"/></g><g class="db"><line x1="643.4799999999999" y1="260.5" x2="668.12" y2="260.5"/><line x1="641.9399999999999" y1="252.8" x2="641.9399999999999" y2="268.2"/><line x1="669.66" y1="252.8" x2="669.66" y2="268.2"/><line x1="635.01" y1="250.49" x2="635.01" y2="270.51"/><line x1="676.5899999999999" y1="250.49" x2="676.5899999999999" y2="270.51"/></g>
+<text x="36" y="58" class="label">Розгинання в нахилі</text>
+<text x="36" y="86" class="small">Анатомічна ілюстрація · старт і фініш</text>
+<rect x="36" y="462" width="220" height="48" rx="14" fill="#121822" stroke="#71c0ff"/>
+<text x="52" y="492" class="tiny">Акцент: трицепс</text>
+<text x="290" y="486" class="tiny">Плече нерухоме й паралельне тулубу.</text>
+<text x="290" y="510" class="tiny">Розгинай руку повністю назад.</text>
+</svg>

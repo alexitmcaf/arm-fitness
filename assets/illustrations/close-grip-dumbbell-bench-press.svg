@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" width="800" height="560" role="img" aria-labelledby="title desc">
+<title>Жим гантелей вузьким хватом</title><desc>Лежачи на лавці, гантелі опускаються біля грудей і вичавлюються вгору.</desc>
+<defs>
+  <linearGradient id="bgGrad" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#18202a"/><stop offset="1" stop-color="#0f151d"/></linearGradient>
+  <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#000" flood-opacity="0.28"/></filter>
+  <style>
+    .label{font:700 24px -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;fill:#f5f8fb}
+    .small{font:500 16px -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;fill:#9fb0c2}
+    .tiny{font:600 14px -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;fill:#9fb0c2}
+    .body{stroke:#d8e1ea;stroke-width:10;stroke-linecap:round;stroke-linejoin:round;fill:none}
+    .head{stroke:#d8e1ea;stroke-width:8;fill:none}
+    .muscleB{stroke:#ff826e;stroke-width:14;stroke-linecap:round;opacity:0.95}
+    .muscleT{stroke:#71c0ff;stroke-width:14;stroke-linecap:round;opacity:0.95}
+    .db{stroke:#8897a8;stroke-width:8;stroke-linecap:round;fill:none}
+    .bench{stroke:#526274;stroke-width:10;stroke-linecap:round;fill:none}
+    .guide{stroke:#435264;stroke-width:3;stroke-dasharray:8 7;fill:none;opacity:0.75}
+  </style>
+</defs>
+<rect width="100%" height="100%" fill="url(#bgGrad)"/>
+<rect x="18" y="18" width="764" height="524" rx="26" fill="#1b222d" filter="url(#shadow)"/>
+<text x="180" y="130" class="small">Старт</text><text x="580" y="130" class="small">Фініш</text><line class="bench" x1="70.0" y1="345.0" x2="295.0" y2="345.0"/><line class="bench" x1="132.5" y1="345.0" x2="132.5" y2="401.25"/><line class="body" x1="120.0" y1="313.75" x2="270.0" y2="313.75"/><circle class="head" cx="301.25" cy="313.75" r="18"/><line class="body" x1="126.25" y1="313.75" x2="88.75" y2="357.5"/><line class="body" x1="195.0" y1="313.75" x2="170.0" y2="363.75"/><line class="body" x1="232.5" y1="307.5" x2="257.5" y2="263.75"/><line class="body" x1="257.5" y1="263.75" x2="276.25" y2="201.25"/><line class="body" x1="232.5" y1="320.0" x2="257.5" y2="363.75"/><line class="body" x1="257.5" y1="363.75" x2="276.25" y2="426.25"/><g class="db"><line x1="276.25" y1="187.25" x2="276.25" y2="215.25"/><line x1="267.5" y1="185.5" x2="285.0" y2="185.5"/><line x1="267.5" y1="217.0" x2="285.0" y2="217.0"/><line x1="264.875" y1="177.625" x2="287.625" y2="177.625"/><line x1="264.875" y1="224.875" x2="287.625" y2="224.875"/></g><g class="db"><line x1="276.25" y1="412.25" x2="276.25" y2="440.25"/><line x1="267.5" y1="410.5" x2="285.0" y2="410.5"/><line x1="267.5" y1="442.0" x2="285.0" y2="442.0"/><line x1="264.875" y1="402.625" x2="287.625" y2="402.625"/><line x1="264.875" y1="449.875" x2="287.625" y2="449.875"/></g><line class="muscleT" x1="232.5" y1="307.5" x2="257.5" y2="263.75"/><line class="muscleT" x1="232.5" y1="320.0" x2="257.5" y2="363.75"/><line class="bench" x1="420.0" y1="345.0" x2="645.0" y2="345.0"/><line class="bench" x1="482.5" y1="345.0" x2="482.5" y2="401.25"/><line class="body" x1="470.0" y1="313.75" x2="620.0" y2="313.75"/><circle class="head" cx="651.25" cy="313.75" r="18"/><line class="body" x1="476.25" y1="313.75" x2="438.75" y2="357.5"/><line class="body" x1="545.0" y1="313.75" x2="520.0" y2="363.75"/><line class="body" x1="582.5" y1="307.5" x2="576.25" y2="282.5"/><line class="body" x1="576.25" y1="282.5" x2="588.75" y2="226.25"/><line class="body" x1="582.5" y1="320.0" x2="576.25" y2="345.0"/><line class="body" x1="576.25" y1="345.0" x2="588.75" y2="401.25"/><g class="db"><line x1="588.75" y1="212.25" x2="588.75" y2="240.25"/><line x1="580.0" y1="210.5" x2="597.5" y2="210.5"/><line x1="580.0" y1="242.0" x2="597.5" y2="242.0"/><line x1="577.375" y1="202.625" x2="600.125" y2="202.625"/><line x1="577.375" y1="249.875" x2="600.125" y2="249.875"/></g><g class="db"><line x1="588.75" y1="387.25" x2="588.75" y2="415.25"/><line x1="580.0" y1="385.5" x2="597.5" y2="385.5"/><line x1="580.0" y1="417.0" x2="597.5" y2="417.0"/><line x1="577.375" y1="377.625" x2="600.125" y2="377.625"/><line x1="577.375" y1="424.875" x2="600.125" y2="424.875"/></g><line class="muscleT" x1="582.5" y1="307.5" x2="576.25" y2="282.5"/><line class="muscleT" x1="582.5" y1="320.0" x2="576.25" y2="345.0"/>
+<text x="36" y="58" class="label">Жим гантелей вузьким хватом</text>
+<text x="36" y="86" class="small">Анатомічна ілюстрація · старт і фініш</text>
+<rect x="36" y="462" width="220" height="48" rx="14" fill="#121822" stroke="#71c0ff"/>
+<text x="52" y="492" class="tiny">Акцент: трицепс</text>
+<text x="290" y="486" class="tiny">Опускай гантелі до нижньої частини грудей.</text>
+<text x="290" y="510" class="tiny">Вичавлюй вгору без розведення ліктів.</text>
+</svg>

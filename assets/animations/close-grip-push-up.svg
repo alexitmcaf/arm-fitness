@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" width="800" height="560" role="img" aria-labelledby="title desc">
+<title>Віджимання вузьким хватом — анімація</title><desc>Віджимання з вузькою постановкою рук, лікті вздовж тулуба.</desc>
+<defs>
+  <linearGradient id="bgGrad" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#18202a"/><stop offset="1" stop-color="#0f151d"/></linearGradient>
+  <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#000" flood-opacity="0.28"/></filter>
+  <style>
+    .label{font:700 24px -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;fill:#f5f8fb}
+    .small{font:500 16px -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;fill:#9fb0c2}
+    .tiny{font:600 14px -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;fill:#9fb0c2}
+    .body{stroke:#d8e1ea;stroke-width:10;stroke-linecap:round;stroke-linejoin:round;fill:none}
+    .head{stroke:#d8e1ea;stroke-width:8;fill:none}
+    .muscleB{stroke:#ff826e;stroke-width:14;stroke-linecap:round;opacity:0.95}
+    .muscleT{stroke:#71c0ff;stroke-width:14;stroke-linecap:round;opacity:0.95}
+    .db{stroke:#8897a8;stroke-width:8;stroke-linecap:round;fill:none}
+    .bench{stroke:#526274;stroke-width:10;stroke-linecap:round;fill:none}
+    .guide{stroke:#435264;stroke-width:3;stroke-dasharray:8 7;fill:none;opacity:0.75}
+  </style>
+</defs>
+<rect width="100%" height="100%" fill="url(#bgGrad)"/>
+<rect x="18" y="18" width="764" height="524" rx="26" fill="#1b222d" filter="url(#shadow)"/>
+<text x="36" y="58" class="label">Віджимання вузьким хватом</text><text x="36" y="86" class="small">Анімація техніки · натисни для збільшення</text><circle cx="400" cy="286" r="170" fill="#16202a" stroke="#2b3746" stroke-width="2"/><line class="guide" x1="160" y1="350" x2="640" y2="350"/><path d="M360 110 Q400 85 440 110" fill="none" stroke="#83e6aa" stroke-width="6" stroke-linecap="round"/><path d="M430 100 l12 10 -12 10" fill="none" stroke="#83e6aa" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><g opacity="1"><line class="body" x1="278.5" y1="355.5" x2="494.5" y2="301.5"/><circle class="head" cx="528.25" cy="281.25" r="18"/><line class="body" x1="366.25" y1="308.25" x2="305.5" y2="416.25"/><line class="body" x1="352.75" y1="304.2" x2="420.25" y2="423.0"/><line class="body" x1="440.5" y1="308.25" x2="474.25" y2="325.8"/><line class="body" x1="474.25" y1="325.8" x2="528.25" y2="339.3"/><line class="body" x1="424.3" y1="312.3" x2="456.7" y2="328.5"/><line class="body" x1="456.7" y1="328.5" x2="510.7" y2="342.0"/><line class="muscleT" x1="448.6" y1="312.3" x2="464.8" y2="325.8"/><line class="muscleT" x1="432.4" y1="316.35" x2="451.3" y2="328.5"/><animate attributeName="opacity" values="1;1;0;0;1" dur="2.4s" repeatCount="indefinite"/></g><g opacity="0"><line class="body" x1="278.5" y1="355.5" x2="494.5" y2="301.5"/><circle class="head" cx="528.25" cy="281.25" r="18"/><line class="body" x1="366.25" y1="308.25" x2="305.5" y2="416.25"/><line class="body" x1="352.75" y1="304.2" x2="420.25" y2="423.0"/><line class="body" x1="440.5" y1="308.25" x2="474.25" y2="309.6"/><line class="body" x1="474.25" y1="309.6" x2="528.25" y2="323.1"/><line class="body" x1="424.3" y1="312.3" x2="456.7" y2="312.3"/><line class="body" x1="456.7" y1="312.3" x2="510.7" y2="325.8"/><line class="muscleT" x1="448.6" y1="312.3" x2="464.8" y2="309.6"/><line class="muscleT" x1="432.4" y1="316.35" x2="451.3" y2="312.3"/><animate attributeName="opacity" values="0;0;1;1;0" dur="2.4s" repeatCount="indefinite"/></g><rect x="36" y="458" width="728" height="56" rx="16" fill="#121822" stroke="#71c0ff"/><text x="56" y="484" class="tiny">Опусти корпус — відтиснись вгору</text><text x="56" y="506" class="tiny">Лікті вздовж тулуба</text><text x="420" y="495" class="tiny">Вузька постановка підсилює трицепс.</text></svg>
