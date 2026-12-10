@@ -1,5 +1,5 @@
-const CACHE='arm-fitness-v12';
-const ASSETS=["./", "./index.html", "./style.css", "./app.js", "./illustrations.js", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./.nojekyll", "./README.md"];
+const CACHE='arm-fitness-v14';
+const ASSETS=["./", "./index.html", "./style.css", "./app.js", "./illustrations.js", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(ASSETS)).then(() => self.skipWaiting()));
