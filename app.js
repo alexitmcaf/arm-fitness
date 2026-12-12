@@ -97,7 +97,16 @@ const dipsProgress = [[2,12,15,'0'],[2,10,12,'0–5'],[3,10,12,'5'],[3,8,12,'5�
 const dipTitle = 'Віджимання на паралельних брусах';
 exerciseLibrary[dipTitle] = {slug:'parallel-bar-dips',muscle:'Трицепс', technique:['Стань в упор на стійких брусах, корпус майже вертикальний.','Плавно опускайся до комфортної глибини, приблизно до прямого кута в ліктях.','Виштовхуй себе вгору без ривка. Залишай 2–3 повторення в запасі.'],mistakes:['Надмірна глибина або біль у плечах.','Розгойдування і різкі рухи.','Збільшення обтяження без стабільної техніки.']};
 const isDip = (d,i,s) => d===2 && i===3 && s?.variant==='dips';
-function exerciseFor(w,d,i,s){if(!isDip(d,i,s))return plans[d].ex[i];const [baseSets,min,max,kg]=dipsProgress[w-1];return {title:dipTitle,baseSets,min,max,rest:150,note:`Орієнтир додаткової ваги: ${kg} кг. Збільшуй лише за комфортної техніки та запасу 2 повторень. Без пояса тренуйся з власною вагою.`};}
+function exerciseFor(w,d,i,s){if(kbFor(d,i,s))return kettlebells[kbFor(d,i,s)];if(!isDip(d,i,s))return plans[d].ex[i];const [baseSets,min,max,kg]=dipsProgress[w-1];return {title:dipTitle,baseSets,min,max,rest:150,note:`Орієнтир додаткової ваги: ${kg} кг. Збільшуй лише за комфортної техніки та запасу 2 повторень. Без пояса тренуйся з власною вагою.`};}
+const kettlebells = {"kb-two-curl": {"title": "Підйом гирі на біцепс двома руками", "baseSets": 2, "min": 12, "max": 15, "rest": 90, "note": "Гиря до 18 кг. Залишай 2 повторення в запасі. Записуй повну вагу гирі."}, "kb-overhead-extension": {"title": "Розгинання гирі з-за голови", "baseSets": 2, "min": 10, "max": 15, "rest": 90, "note": "Гиря до 18 кг. Залишай 2 повторення в запасі. Записуй повну вагу гирі."}, "kb-one-curl": {"title": "Підйом гирі на біцепс однією рукою", "baseSets": 2, "min": 8, "max": 12, "rest": 90, "note": "Гиря до 18 кг. Залишай 2 повторення в запасі. Записуй результат слабшої руки."}, "kb-lying-extension": {"title": "Французький жим гирі лежачи", "baseSets": 2, "min": 10, "max": 12, "rest": 90, "note": "Гиря до 18 кг. Залишай 2 повторення в запасі. Записуй повну вагу гирі."}, "kb-concentration": {"title": "Концентрований підйом гирі сидячи", "baseSets": 2, "min": 10, "max": 12, "rest": 90, "note": "Гиря до 18 кг. Залишай 2 повторення в запасі. Записуй результат слабшої руки."}, "kb-press": {"title": "Жим гирі над головою однією рукою", "baseSets": 2, "min": 8, "max": 12, "rest": 120, "note": "Гиря до 18 кг. Залишай 2 повторення в запасі. Записуй результат слабшої руки."}};
+const kbSlots = {"0-0":["kb-one-curl","kb-two-curl"],"0-3":["kb-overhead-extension"],"1-0":["kb-concentration"],"1-1":["kb-lying-extension"],"1-2":["kb-one-curl"],"1-3":["kb-press"],"2-0":["kb-two-curl"],"2-1":["kb-overhead-extension"]};
+const kbFor=(d,i,s)=>s?.alternatives?.[i] || "";
+exerciseLibrary["Підйом гирі на біцепс двома руками"] = {"slug": "kb-two-curl", "muscle": "Біцепс", "technique": ["Тримай ручку двома руками. Згинай лікті без розгойдування. Повільно опускай гирю."], "mistakes": ["Не допомагай корпусом; не заламуй кисті."]};
+exerciseLibrary["Розгинання гирі з-за голови"] = {"slug": "kb-overhead-extension", "muscle": "Трицепс", "technique": ["Тримай гирю двома руками над головою. Плавно згинай лікті за голову в комфортній амплітуді. Розігни руки."], "mistakes": ["Перевір фіксацію пластин; не прогинай поперек."]};
+exerciseLibrary["Підйом гирі на біцепс однією рукою"] = {"slug": "kb-one-curl", "muscle": "Біцепс", "technique": ["Тримай лікоть біля тулуба, згинай руку плавно. Повтори іншою рукою."], "mistakes": ["Не розгойдуй гирю; тримай зап’ястя нейтрально."]};
+exerciseLibrary["Французький жим гирі лежачи"] = {"slug": "kb-lying-extension", "muscle": "Трицепс", "technique": ["Ляж на лавку, надійно тримай ручку двома руками. Згинай лікті, опускаючи гирю за голову лише в контрольованій амплітуді."], "mistakes": ["Не опускай гирю на обличчя; перевір фіксацію пластин."]};
+exerciseLibrary["Концентрований підйом гирі сидячи"] = {"slug": "kb-concentration", "muscle": "Біцепс", "technique": ["Сядь, обіпри лікоть на внутрішню частину стегна. Згинай руку без ривка. Повтори іншою рукою."], "mistakes": ["Не відривай лікоть від стегна; не заламуй кисть."]};
+exerciseLibrary["Жим гирі над головою однією рукою"] = {"slug": "kb-press", "muscle": "Плечі / трицепс", "technique": ["Почни з гирею біля плеча. Вичави вгору без поштовху ногами, контролюй опускання. Повтори іншою рукою."], "mistakes": ["Не прогинай спину; перевір фіксацію пластин; не працюй через біль."]};
 const imageMap = window.ARM_FITNESS_IMAGES || {};
 const $ = (s) => document.querySelector(s);
 const main = $('#main');
@@ -213,12 +222,13 @@ function work() {
         </div>
         <p class="hint">${esc(exercise.note)}</p>
         ${day===2&&i===3?`<label>Варіант вправи<select id="variant"><option value="dips" ${isDip(day,i,s)?'selected':''}>Бруси</option><option value="pushups" ${!isDip(day,i,s)?'selected':''}>Вузькі віджимання</option></select></label>${isDip(day,i,s)?`<label>Власна вага, кг (необов’язково)<input id="bodyweight" type="number" min="20" max="300" step="0.1" value="${esc(s.bodyweight??'')}"></label><p class="hint">У підходах записуй лише додаткову вагу: 0 кг — без обтяження. Власна вага записується окремо.</p>`:''}`:''}
+        ${kbSlots[`${day}-${i}`]?`<label>Варіант вправи<select data-kb="${i}"><option value="">${esc(plans[day].ex[i].title)} (гантелі)</option>${kbSlots[`${day}-${i}`].map(k=>`<option value="${k}" ${kbFor(day,i,s)===k?'selected':''}>${esc(kettlebells[k].title)}</option>`).join('')}</select></label>`:''}
         ${illustrationBlock(exercise)}
         <div class="set set-head"><span>№</span><span>${isDip(day,i,s)?"+ кг":"кг"}</span><span>Повт.</span><span>✓</span></div>
         ${s.sets[i].map((x, j) => `
           <div class="set">
             <span>${j + 1}</span>
-            <input aria-label="Вага, вправа ${i + 1}, підхід ${j + 1}" type="number" min="0" max="500" step="0.25" inputmode="decimal" data-i="${i}" data-j="${j}" data-field="kg" value="${esc(x.kg)}">
+            <input aria-label="Вага, вправа ${i + 1}, підхід ${j + 1}" type="number" min="0" max="${kbFor(day,i,s)?18:500}" step="0.25" inputmode="decimal" data-i="${i}" data-j="${j}" data-field="kg" value="${esc(x.kg)}">
             <input aria-label="Повторення, вправа ${i + 1}, підхід ${j + 1}" type="number" min="1" max="200" step="1" inputmode="numeric" data-i="${i}" data-j="${j}" data-field="reps" value="${esc(x.reps)}">
             <button aria-label="Відмітити підхід ${j + 1}" aria-pressed="${x.done}" class="${x.done ? 'active' : ''}" data-check="${i},${j}">${x.done ? '✓' : '○'}</button>
           </div>`).join('')}
@@ -228,6 +238,11 @@ function work() {
       </section>`;}).join('')}
     <button class="primary" id="finish" ${done !== totalSets || s.completed ? 'disabled' : ''}>Завершити тренування</button>
     ${s.completed ? '<button id="reopen" class="ghost">Відновити редагування</button>' : ''}`;
+  main.querySelectorAll('[data-kb]').forEach(el=>el.onchange=()=>{
+    const i=+el.dataset.kb, old=session(), next=el.value;
+    if(old.sets[i].some(x=>x.done||x.kg!==''||x.reps!=='')){alert('У вправі вже є записи. Зміни варіант у наступному тренуванні або спочатку очисть підходи.');render();return;}
+    const current=edit();current.alternatives ||= {}; if(next)current.alternatives[i]=next;else delete current.alternatives[i];current.completed=false;save();render();
+  });
   if($('#variant')) $('#variant').onchange=e=>{
     const next=e.target.value; const old=session();
     if(old.sets[3].some(x=>x.done||x.kg!==''||x.reps!=='')){alert('У цій вправі вже є записи. Щоб не змішувати історію, обери варіант у наступному тренуванні або спочатку очисть підходи цієї вправи.');render();return;}
@@ -256,7 +271,7 @@ function work() {
     b.onclick = () => {
       const [i, j] = b.dataset.check.split(',').map(Number);
       const x = edit().sets[i][j];
-      if (!x.done && !validSet(x)) return alert('Вкажи вагу (0 для власної ваги) та цілу кількість повторень.');
+      if (!x.done && (!validSet(x)||(kbFor(day,i,session())&&(+x.kg>18||+x.kg<=0)))) return alert('Вкажи допустиму вагу (для гирі понад 0 і до 18 кг) та цілу кількість повторень.');
       x.done = !x.done;
       edit().completed = false;
       if (x.done) startTimer(exerciseFor(week,day,i,session()).rest); else save();
@@ -271,13 +286,13 @@ function validSet(x) {
   return x.kg !== '' && x.reps !== '' && Number.isFinite(+x.kg) && +x.kg >= 0 && +x.kg <= 500 && Number.isInteger(+x.reps) && +x.reps >= 1 && +x.reps <= 200;
 }
 function suggest(i) {
-  const prev = Object.entries(state.sessions).filter(([k, s]) => +k.split('-')[0] < week && +k.split('-')[1] === day && s.completed && isDip(day,i,s)===isDip(day,i,session())).sort((a, b) => +b[0].split('-')[0] - +a[0].split('-')[0])[0];
+  const prev = Object.entries(state.sessions).filter(([k, s]) => +k.split('-')[0] < week && +k.split('-')[1] === day && s.completed && exerciseFor(+k.split('-')[0],day,i,s).title===exerciseFor(week,day,i,session()).title).sort((a, b) => +b[0].split('-')[0] - +a[0].split('-')[0])[0];
   if (!prev) return '';
   const sets = prev[1].sets[i];
   if (!sets?.length) return '';
   const max = exerciseFor(week,day,i,session()).max;
   const same = sets.every((x) => +x.kg === +sets[0].kg);
-  return `<p class="muted">Минулого разу: ${sets.map((x) => `${esc(x.kg)} кг × ${esc(x.reps)}`).join(' · ')}.${same && sets.every((x) => +x.reps >= max) ? ' Якщо залишався запас 1–2 повторення, можна трохи збільшити вагу (не на 8-му тижні).' : ''}</p>`;
+  return `<p class="muted">Минулого разу: ${sets.map((x) => `${esc(x.kg)} кг × ${esc(x.reps)}`).join(' · ')}.${same && (!kbFor(day,i,session()) || +sets[0].kg<18) && sets.every((x) => +x.reps >= max) ? ' Якщо залишався запас 1–2 повторення, можна трохи збільшити вагу (не на 8-му тижні).' : ''}</p>`;
 }
 function startTimer(sec) { state.deadline = Date.now() + sec * 1000; save(); updateTimer(); }
 function updateTimer() {
@@ -310,11 +325,13 @@ function chart(series, unit) {
   return `<svg viewBox="0 0 330 150" role="img" aria-label="Графік прогресу, ${unit}">${[0,.5,1].map((t) => `<line x1="40" x2="305" y1="${y(lo + (hi - lo) * t)}" y2="${y(lo + (hi - lo) * t)}" stroke="#475566"/><text x="2" y="${y(lo + (hi - lo) * t) + 4}" font-size="10" fill="#aab7c6">${(lo + (hi - lo) * t).toFixed(1)}</text>`).join('')}${series.map((s) => `<polyline fill="none" stroke="${s.color}" stroke-width="2" points="${s.points.map((p) => `${x(p[0])},${y(p[1])}`).join(' ')}"/>${s.points.map((p) => `<circle cx="${x(p[0])}" cy="${y(p[1])}" r="4" fill="${s.color}"><title>${esc(p[0])}: ${p[1]} ${unit}</title></circle>`).join('')}`).join('')}<text x="40" y="143" fill="#aab7c6" font-size="10">${esc(dates[0])}</text>${dates.length > 1 ? `<text x="305" y="143" text-anchor="end" fill="#aab7c6" font-size="10">${esc(dates.at(-1))}</text>` : ''}</svg><div class="chart-legend">${series.map((s) => `<span style="color:${s.color}">${s.name}</span>`).join('')}</div>`;
 }
 function dipChart(field){const by={};for(const [k,s] of Object.entries(state.sessions)){if(!isDip(+k.split('-')[1],3,s))continue;const values=s.sets[3].filter(x=>x.done).map(x=>+x[field]);if(values.length)by[s.date]=Math.max(by[s.date]??0,...values);}return chart([{name:field==='kg'?'Додаткова вага':'Повторення',color:'#83e6aa',points:Object.entries(by).sort((a,b)=>a[0].localeCompare(b[0]))}],field==='kg'?'кг':'повт.');}
+function kbChart(id,field){const by={};for(const [k,s] of Object.entries(state.sessions)){const d=+k.split('-')[1];s.sets.forEach((ss,i)=>{if(kbFor(d,i,s)!==id)return;const vals=ss.filter(x=>x.done).map(x=>+x[field]);if(vals.length)by[s.date]=Math.max(by[s.date]??0,...vals);});}return chart([{name:field==='kg'?'Вага гирі':'Повторення',color:'#83e6aa',points:Object.entries(by).sort((a,b)=>a[0].localeCompare(b[0]))}],field==='kg'?'кг':'повт.');}
 function progress() {
   const ms = [...state.measurements].sort((a, b) => a.date.localeCompare(b.date));
   const series = [{ name: 'Ліва', color: '#83e6aa', points: ms.map((m) => [m.date, m.left]) }, { name: 'Права', color: '#82b9ff', points: ms.map((m) => [m.date, m.right]) }];
   main.innerHTML = `
     <h1>Прогрес</h1>
+    <section><h2>Гиря · прогрес за вправою</h2><select id="kb-progress">${Object.entries(kettlebells).map(([id,e])=>`<option value="${id}">${esc(e.title)}</option>`).join('')}</select><div id="kb-charts"></div><p class="muted">Максимуми виконаних підходів за дату, окремо від гантелей.</p></section>
     <section><h2>Бруси · додаткова вага</h2>${dipChart('kg')}<h2>Бруси · повторення за підхід</h2>${dipChart('reps')}<p class="muted">Максимуми виконаних підходів за дату. Не змішуються з вузькими віджиманнями; повторення можуть зменшуватися зі збільшенням ваги.</p></section>
     <section>
       <h2>Обхват рук, см</h2>
@@ -343,10 +360,11 @@ function progress() {
   main.querySelectorAll('[data-del]').forEach((b) => b.onclick = () => { if (confirm('Видалити вимір?')) { state.measurements = state.measurements.filter((m) => m.date !== b.dataset.del); save(); render(); } });
   const draw = () => {
     const [d, i] = $('#exercise').value.split(',').map(Number); const by = {};
-    Object.entries(state.sessions).filter(([k, s]) => +k.split('-')[1] === d && s.completed && !isDip(d,i,s)).forEach(([, s]) => { const xs = s.sets[i].filter((x) => x.done).map((x) => +x.kg); if (xs.length) by[s.date] = Math.max(by[s.date] ?? 0, ...xs); });
+    Object.entries(state.sessions).filter(([k, s]) => +k.split('-')[1] === d && s.completed && !isDip(d,i,s) && !kbFor(d,i,s)).forEach(([, s]) => { const xs = s.sets[i].filter((x) => x.done).map((x) => +x.kg); if (xs.length) by[s.date] = Math.max(by[s.date] ?? 0, ...xs); });
     $('#strength').innerHTML = chart([{ name: 'Вага', color: '#83e6aa', points: Object.entries(by).sort((a, b) => a[0].localeCompare(b[0])) }], 'кг');
   };
   $('#exercise').onchange = draw; draw();
+  const drawKb=()=>{$('#kb-charts').innerHTML=kbChart($('#kb-progress').value,'kg')+kbChart($('#kb-progress').value,'reps')};$('#kb-progress').onchange=drawKb;drawKb();
 }
 function validate(v) {
   if (!v || v.version !== 1 || !v.sessions || typeof v.sessions !== 'object' || Array.isArray(v.sessions) || !Array.isArray(v.measurements)) throw Error('Невірний формат');
@@ -354,9 +372,10 @@ function validate(v) {
   for (const [k, s] of Object.entries(v.sessions)) {
     if (!/^[1-8]-[0-2]$/.test(k) || !s || !date(s.date) || typeof s.completed !== 'boolean' || !Array.isArray(s.sets) || s.sets.length !== 4) throw Error('Невірне тренування');
     const [w, d] = k.split('-').map(Number);
+    if(s.alternatives!==undefined&&(!s.alternatives||typeof s.alternatives!=='object'||Array.isArray(s.alternatives)||Object.entries(s.alternatives).some(([i,id])=>!kbSlots[`${d}-${i}`]?.includes(id))))throw Error('Невірна альтернатива гирі');
     if(s.variant!==undefined&&(d!==2||!['dips','pushups'].includes(s.variant)))throw Error('Невірний варіант вправи');
     if(s.bodyweight!==undefined&&(typeof s.bodyweight!=='string'||(s.bodyweight!==''&&(!Number.isFinite(+s.bodyweight)||+s.bodyweight<20||+s.bodyweight>300))))throw Error('Невірна власна вага');
-    s.sets.forEach((ss, i) => { if (!Array.isArray(ss) || ss.length < 1 || ss.length > 20 || ss.some((x) => !x || typeof x.done !== 'boolean' || typeof x.kg !== 'string' || typeof x.reps !== 'string' || (x.done && !validSet(x)))) throw Error('Невірні підходи'); });
+    s.sets.forEach((ss, i) => { if (!Array.isArray(ss) || ss.length < 1 || ss.length > 20 || ss.some((x) => !x || typeof x.done !== 'boolean' || typeof x.kg !== 'string' || typeof x.reps !== 'string' || (x.done && (!validSet(x)||(kbFor(d,i,s)&&(+x.kg>18||+x.kg<=0)))))) throw Error('Невірні підходи'); });
     if (s.completed && !s.sets.flat().every((x) => x.done)) throw Error('Невірний статус');
   }
   if (v.measurements.some((m) => !m || !date(m.date) || ![m.left, m.right].every((x) => typeof x === 'number' && x >= 10 && x <= 100))) throw Error('Невірні виміри');
@@ -370,12 +389,12 @@ function settings() {
       <p>Дані зберігаються локально в IndexedDB на цьому пристрої. Експортуй файл регулярно, особливо перед видаленням застосунку або перед оновленням GitHub Pages.</p>
       <div class="inline-actions"><button class="primary" id="export">Експорт JSON</button></div>
       <label>Імпорт JSON (заміна всіх даних)<input id="import" type="file" accept=".json,application/json"></label>
-      <div class="setting-note">Сумісність з базою даних збережено: версія 1.4 використовує ту саму локальну базу <strong>arm-fitness</strong> та той самий формат даних <strong>version: 1</strong>. Оновлення не повинно зламати попередні записи на тій самій адресі застосунку.</div>
+      <div class="setting-note">Сумісність з базою даних збережено: версія 1.5 використовує ту саму локальну базу <strong>arm-fitness</strong> та той самий формат даних <strong>version: 1</strong>. Оновлення не повинно зламати попередні записи на тій самій адресі застосунку.</div>
     </section>
     <section>
-      <h2>Що нового у v1.4</h2>
+      <h2>Що нового у v1.5</h2>
       <ul>
-        <li>Бруси або вузькі віджимання у п’ятницю, окремі графіки та 8-тижнева прогресія.</li><li>Гнучка кількість підходів: додавання та видалення.</li><li>13 статичних анатомічних ілюстрацій у єдиному стилі.</li>
+        <li>Шість альтернатив із гирею до 18 кг, окремі графіки.</li><li>Бруси або вузькі віджимання у п’ятницю, окремі графіки та 8-тижнева прогресія.</li><li>Гнучка кількість підходів: додавання та видалення.</li><li>19 статичних анатомічних ілюстрацій у єдиному стилі.</li>
         <li>Зображення вбудовано прямо у файли застосунку через Base64.</li>
         <li>Без папки <code>assets</code> — простіше оновлювати GitHub Pages.</li>
         <li>Збережено темний дизайн, офлайн-режим, історію, таймер і графіки.</li>
