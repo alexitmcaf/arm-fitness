@@ -1,13 +1,7 @@
-# ARM FITNESS v1.5
-
-Оновлення v1.4: 19 вбудованих ілюстрацій, бруси як альтернатива вузьким віджиманням у п’ятницю. Нові п’ятничні записи за замовчуванням використовують бруси. Старі записи без поля variant залишаються вузькими віджиманнями. Порядок вправ у сховищі незмінний. Вибір блокується, якщо у відповідній вправі вже є дані, щоб уникнути змішування історії. У підходах брусів записуй додаткові кг (0 без обтяження), власну вагу можна ввести окремо. Прогрес показує максимальну додаткову вагу і повторення за дату окремо. Цілі на 8 тижнів орієнтовні, не обов’язкові; не збільшуй вагу через біль або втрату техніки.
-
-## Оновлення
-1. На iPhone: Дані → Експорт JSON, зберегти у Files/iCloud. Не публікувати резервну копію.
-2. Розпакувати ZIP, завантажити всі файли в корінь наявного репозиторію, Commit changes. Не змінювати адресу. Папка assets не потрібна.
-3. Перевірити успіх у Actions. Відкрити застосунок онлайн, закрити і відкрити повторно, перевірити v1.5, історію та режим польоту. Не очищувати дані сайту.
-
-База arm-fitness, store data, key state, version 1 залишені. Нові необов’язкові поля variant і bodyweight. Не імпортувати нові резервні копії у старі версії: старий інтерфейс може неправильно назвати бруси віджиманнями. Таймер 150 с для брусів, фонові сповіщення iOS не гарантовані. Ілюстрація згенерована, не замінює індивідуального контролю техніки.
-
-## Гиря v1.5
-Шість альтернатив доступні у відповідних картках вправ. Вибір не змінює старі записи. Змінювати варіант можна лише до введення результатів. Вага гирі понад 0 та до 18 кг. Графіки гирі відокремлені від гантелей і брусів. Перед оновленням експортуй JSON; старі версії не розуміють нові альтернативи. Ілюстрації створені ШІ, не є медичною анатомічною перевіркою.
+# ARM FITNESS 1.6.1 • English
+Export JSON from your existing app before moving to Vercel. Keep the backup private.
+Upload the public folder and root files together. Keep the Vercel root at ./ and select Other.
+Set SUPABASE_URL (https://PROJECT.supabase.co) and SUPABASE_PUBLISHABLE_KEY (sb_publishable_...). Never use a secret or service role key.
+Run schema.sql once in a new Supabase project and create a confirmed email user. Skip these steps if already done.
+Deploy and open the new address online. Add to Home Screen in Safari, launch from the icon and choose Data → Import JSON. Import replaces local records.
+Use Data → Sign in → Create backup. On another device choose My backups → Restore. Backups are manual. Signing out leaves local records on this device.
