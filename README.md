@@ -1,4 +1,5 @@
-# ARM FITNESS 1.7 · English
+# ARM FITNESS 1.7.1 · English
+For 1.7 users no SQL changes are required. Set Supabase Authentication → URL Configuration → Site URL to the production HTTPS origin and allow its root URL with a trailing slash under Redirect URLs. Use the default recovery email template with ConfirmationURL. Deploy, verify 1.7.1, then request a fresh link via Forgot password.
 ## Upgrade from 1.6.1
 1. Open the existing iPhone app. Choose Data → Export JSON and save the file privately. Never commit this file. Keep the old installation and its storage.
 2. In the arm-fitness Supabase project open SQL Editor and run upgrade.sql. The existing arm_backups table and users are unchanged. Only brand new projects also need schema.sql first.

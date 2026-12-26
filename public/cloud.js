@@ -171,11 +171,61 @@ async function unlock(){
  setInterval(sync,20000);window.addEventListener('online',sync)
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()})
 }
+function recoveryToken(){
+ const params=new URLSearchParams(location.hash.slice(1))
+ if(!params.has('access_token')&&!params.has('error')&&!params.has('type')&&!new URLSearchParams(location.search).has('code'))return null
+ history.replaceState(null,'',location.pathname)
+ return params.get('type')==='recovery'?params.get('access_token')||'':''
+}
+async function resetForm(form,token){
+ form.innerHTML=`<h1>Reset password</h1><p role="alert" id="message">Checking your link…</p>
+ <fieldset disabled style="border:0;padding:0"><label>New password<input type="password" minlength="12" required autocomplete="new-password"></label>
+ <label>Confirm password<input type="password" minlength="12" required autocomplete="new-password"></label>
+ <p>Use at least 12 characters.</p><button class="primary">Save password</button></fieldset>
+ <button type="button" id="back">Back to sign in</button>`
+ const msg=$('#message'),fields=form.querySelector('fieldset'),[first,second]=form.querySelectorAll('input')
+ $('#back').onclick=()=>location.replace('/')
+ form.onsubmit=e=>e.preventDefault()
+ try{
+ if(!token)throw Error()
+ const user=await http('/auth/v1/user','GET',undefined,token)
+ if(!user?.id)throw Error()
+ msg.textContent='Set a password for '+user.email
+ fields.disabled=false
+ form.onsubmit=async e=>{
+ e.preventDefault()
+ if(fields.disabled)return
+ if(first.value!==second.value){msg.textContent='Passwords do not match.';return}
+ fields.disabled=true
+ try{
+ const updated=await http('/auth/v1/user','PUT',{password:first.value},token)
+ if(updated?.id!==user.id)throw Error()
+ form.reset();fields.remove();token=''
+ msg.textContent='Password updated. Sign in with your new password.'
+ }catch{fields.disabled=false;msg.textContent='Update failed. Try a stronger password or request a fresh link.'}
+ }
+ }catch{msg.textContent='Invalid or expired link. Return to sign in and select Forgot password.'}
+}
 async function init(){
+ const token=recoveryToken()
  if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).catch(()=>{})
  const form=$('#gate'),btn=form.querySelector('button'),msg=$('#message')
  btn.disabled=true
  if(!cfg){msg.textContent='Missing Supabase configuration. Check Vercel settings.';return}
+ if(token!==null){localStorage.removeItem(authKey);return resetForm(form,token)}
+ const forgot=$('#forgot')
+ forgot.disabled=false
+ forgot.onclick=async()=>{
+ const email=form.querySelector('input')
+ if(!email.reportValidity())return
+ forgot.disabled=true
+ msg.textContent='Requesting a reset link…'
+ try{
+ await http('/auth/v1/recover?redirect_to='+encodeURIComponent(location.origin+'/'),'POST',{email:email.value.trim()})
+ msg.textContent='If the account exists, check your inbox and spam folder for a reset link.'
+ }catch{msg.textContent='Could not request a link. Check your connection and try again in a minute.'}
+ finally{forgot.disabled=false}
+ }
  db=await openDB()
  form.onsubmit=async e=>{
  e.preventDefault();if(btn.disabled)return

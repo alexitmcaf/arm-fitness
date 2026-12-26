@@ -45,3 +45,20 @@ document.body.classList.add=x=>loggedOut=x==='locked'
 await lock();assert(loggedOut);assert.equal(auth,null)
 console.log('PASS: 24 workout views, 19 images, legacy data, merge, conflict, offline queue, mock REST insert/update/pull/reset, sign-out')
 })()`)
+ctx.URLSearchParams=URLSearchParams
+ctx.history={replaceState(){ctx.location.hash=''}}
+ctx.location.hash='#type=recovery&access_token=mock'
+assert.equal(execute('recoveryToken()'),'mock')
+assert.equal(ctx.location.hash,'')
+ctx.location.hash='#type=signup&access_token=mock'
+assert.equal(execute('recoveryToken()'),'')
+await execute(`(async()=>{
+const fields={remove(){}},inputs=[{value:'example-pass'},{value:'example-pass'}]
+const form={querySelector:()=>fields,querySelectorAll:()=>inputs,reset(){}}
+let calls=[]
+http=async(path,method,body,token)=>{assert.equal(token,'mock');calls.push(method);return {id:'abc'}}
+await resetForm(form,'mock')
+await form.onsubmit({preventDefault(){}})
+assert.deepEqual(calls,['GET','PUT'])
+})()`)
+console.log('PASS recovery token, cleanup, wrong link type, mock password change')
