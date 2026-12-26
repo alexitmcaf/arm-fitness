@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#10141b">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="ARM FITNESS">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css?v=170">
+  <title>ARM FITNESS v1.7</title>
+</head>
+<body class="locked">
+  <header>
+    <div class="brand">ARM <span>FITNESS</span></div>
+    <small>v1.7 · 8-week program · PWA · Offline access · Exercise guides</small>
+    <div id="status" role="status">Private workout log</div>
+  </header>
+
+  <form id="gate">
+<img src="icon-192.png" width="64" height="64" alt="">
+<h1>Sign in to your workout log</h1>
+<label>Email<input type="email" autocomplete="username" required></label>
+<label>Password<input type="password" autocomplete="current-password" required></label>
+<label><input type="checkbox" id="remember"> Remember me on this device</label>
+<button class="primary">Sign in</button><p role="alert" id="message"></p>
+</form>
+<main id="main"></main>
+
+  <aside id="timer" hidden>
+    <span id="clock">00:00</span>
+    <button id="stop">Stop</button>
+  </aside>
+
+  <nav>
+    <button data-tab="work">Workout</button>
+    <button data-tab="history">History</button>
+    <button data-tab="progress">Progress</button>
+    <button data-tab="settings">Data</button>
+  </nav>
+
+  <div id="lightbox" hidden aria-hidden="true">
+    <div class="lightbox-backdrop" data-close-lightbox></div>
+    <div class="lightbox-panel" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
+      <div class="lightbox-head">
+        <strong id="lightboxTitle">Preview</strong>
+        <button id="closeLightbox" aria-label="Close preview">✕</button>
+      </div>
+      <img id="lightboxImg" alt="">
+      <p id="lightboxCaption" class="muted"></p>
+    </div>
+  </div>
+
+  <script src="illustrations.js?v=170" defer></script>
+  <script src="app.js?v=170" defer></script>
+<script defer src="config.js?v=170"></script><script defer src="cloud.js?v=170"></script></body>
+</html>

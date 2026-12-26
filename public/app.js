@@ -135,18 +135,7 @@ function load() {
     r.onerror = () => rej(r.error);
   });
 }
-function save() {
-  const snapshot = structuredClone(state);
-  queue = queue.catch(() => {}).then(() => new Promise((res, rej) => {
-    const t = db.transaction('data', 'readwrite');
-    t.objectStore('data').put(snapshot, 'state');
-    t.oncomplete = res;
-    t.onerror = () => rej(t.error);
-    t.onabort = () => rej(t.error);
-  }));
-  queue.then(() => { $('#status').textContent = 'Saved on this device'; }, () => { $('#status').textContent = 'Save failed! Export a backup.'; });
-  return queue;
-}
+function save(){return persist(true)}
 function count(w, d, i) {
   if (w === 1) return d === 1 ? 1 : 2;
   if (w === 2) return 2;
@@ -387,17 +376,17 @@ function settings() {
     <section id="cloud"></section>
     <section>
       <h2>Local backup</h2>
-      <p>Workouts are stored locally in IndexedDB on this device. Export regularly and before updating or uninstalling GitHub Pages.</p>
+      <p>Workouts are stored locally in IndexedDB on this device. Export regularly and before updating or uninstalling the app.</p>
       <div class="inline-actions"><button class="primary" id="export">Export JSON</button></div>
-      <label>Import JSON (replaces all local data)<input id="import" type="file" accept=".json,application/json"></label>
+      <label>Import JSON (replaces all synced data)<input id="import" type="file" accept=".json,application/json"></label>
       <div class="setting-note">This version uses the same local database <strong>arm-fitness</strong> and data format <strong>version: 1</strong>. Moving to a new website requires a JSON export and import.</div>
     </section>
     <section>
-      <h2>New in v1.6.1</h2>
+      <h2>Account sync · v1.7</h2>
       <ul>
         <li>Six kettlebell options up to 18 kg with separate charts.</li><li>Choose dips or close-grip push-ups on Friday.</li><li>Add and remove sets.</li><li>19 exercise illustrations.</li>
-        <li>Images are embedded using Base64.</li>
-        <li>No separate <code>assets</code> — folder needed for GitHub Pages.</li>
+        <li>Workouts and measurements sync automatically when online.</li>
+        <li>Rest timers stay on this device.</li>
         <li>Dark mode, offline access, history, timer and charts.</li>
       </ul>
     </section>
@@ -406,7 +395,7 @@ function settings() {
       <p>Intermediate level. Weeks 1–2 ease you in, weeks 3–7 use full volume and week 8 is for recovery.</p>
       <p>Keep the app open for the timer. After an update Safari may show an older version. Reopen the app to refresh.</p>
     </section>
-    <section><button class="danger" id="reset">Delete all local data</button></section>`;
+    <section><button class="danger" id="reset">Delete all synced data</button></section>`;
   $('#export').onclick = () => {
     const u = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' }));
     const a = document.createElement('a'); a.href = u; a.download = `arm-fitness-${today()}.json`; a.click(); setTimeout(() => URL.revokeObjectURL(u), 10000);
@@ -415,10 +404,10 @@ function settings() {
     try {
       const f = e.target.files[0]; if (!f) return; if (f.size > 5000000) throw Error('File too large');
       const v = validate(JSON.parse(await f.text()));
-      if (confirm('Replace all local data with this backup?')) { state = v; await save(); updateTimer(); render(); alert('Data restored'); }
+      if (confirm('Replace all synced data with this backup?')) { state = v; await save(); updateTimer(); render(); alert('Data restored'); }
     } catch (err) { alert('Import failed: ' + err.message); }
   };
-  $('#reset').onclick = async () => { if (confirm('Delete all local workouts and measurements? You will need a backup to recover them.')) { state = fresh(); await save(); updateTimer(); render(); } };
+  $('#reset').onclick = async () => { if (confirm('Delete workouts and measurements on all synced devices? You will need a backup to recover them.')) { state = fresh(); await save(); updateTimer(); render(); } };
   window.showCloud?.();
 }
 function openLightbox(src, title, caption, alt) {
@@ -434,16 +423,3 @@ main.addEventListener('click', (e) => {
   const trigger = e.target.closest('.zoomable'); if (!trigger) return;
   openLightbox(trigger.dataset.src, trigger.dataset.title, trigger.dataset.caption, trigger.querySelector('img')?.alt || 'Image');
 });
-(async () => {
-  try {
-    db = await openDB(); state = await load(); $('#status').textContent = 'Local storage ready';
-    document.querySelectorAll('nav button').forEach((b) => b.onclick = () => { tab = b.dataset.tab; render(); });
-    render(); updateTimer(); tick = setInterval(updateTimer, 500);
-    if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('./sw.js').then(() => { $('#status').textContent = 'Local storage ready · Preparing offline access'; }).catch(() => { $('#status').textContent = 'Local storage ready. Offline cache unavailable'; });
-    }
-  } catch (e) {
-    $('#status').textContent = 'Could not open local storage';
-    main.textContent = 'Open the app over HTTPS in Safari and enable local storage.';
-  }
-})();

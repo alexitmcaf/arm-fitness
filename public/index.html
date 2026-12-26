@@ -9,17 +9,25 @@
   <meta name="apple-mobile-web-app-title" content="ARM FITNESS">
   <link rel="apple-touch-icon" href="icon-192.png">
   <link rel="manifest" href="manifest.webmanifest">
-  <link rel="stylesheet" href="style.css?v=161">
-  <title>ARM FITNESS v1.6.1</title>
+  <link rel="stylesheet" href="style.css?v=170">
+  <title>ARM FITNESS v1.7</title>
 </head>
-<body>
+<body class="locked">
   <header>
     <div class="brand">ARM <span>FITNESS</span></div>
-    <small>v1.6.1 · 8-week program · PWA · Offline access · Exercise guides</small>
-    <div id="status" role="status">Opening local storage…</div>
+    <small>v1.7 · 8-week program · PWA · Offline access · Exercise guides</small>
+    <div id="status" role="status">Private workout log</div>
   </header>
 
-  <main id="main"></main>
+  <form id="gate">
+<img src="icon-192.png" width="64" height="64" alt="">
+<h1>Sign in to your workout log</h1>
+<label>Email<input type="email" autocomplete="username" required></label>
+<label>Password<input type="password" autocomplete="current-password" required></label>
+<label><input type="checkbox" id="remember"> Remember me on this device</label>
+<button class="primary">Sign in</button><p role="alert" id="message"></p>
+</form>
+<main id="main"></main>
 
   <aside id="timer" hidden>
     <span id="clock">00:00</span>
@@ -45,7 +53,7 @@
     </div>
   </div>
 
-  <script src="illustrations.js?v=161" defer></script>
-  <script src="app.js?v=161" defer></script>
-<script defer src="config.js?v=161"></script><script defer src="cloud.js?v=161"></script></body>
+  <script src="illustrations.js?v=170" defer></script>
+  <script src="app.js?v=170" defer></script>
+<script defer src="config.js?v=170"></script><script defer src="cloud.js?v=170"></script></body>
 </html>
